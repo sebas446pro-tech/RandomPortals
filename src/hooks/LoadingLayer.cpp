@@ -7,10 +7,10 @@ class $modify(LoadingLayer) {
         if (!LoadingLayer::init(refresh))
             return false;
 
-        std::filesystem::path zipFilePath = Mod::get()->getResourcesDir() / "RandomPortals.zip";
-        std::filesystem::path unzipDir = Mod::get()->getResourcesDir() / "RandomPortals";
+        auto zipFilePath = Mod::get()->getResourcesDir().join("RandomPortals.zip");
+        auto unzipDir = Mod::get()->getResourcesDir().join("RandomPortals");
 
-        if (!std::filesystem::exists(unzipDir)) {
+        if (!unzipDir.exists()) {
             auto unzipRes = utils::file::Unzip::intoDir(zipFilePath, unzipDir);
             if (unzipRes.isErr()) {
                 log::error("Failed to extract random portal textures: {}", unzipRes.unwrapErr());
@@ -18,7 +18,7 @@ class $modify(LoadingLayer) {
             }
         }
 
-        auto unzipDirStr = utils::string::pathToString(unzipDir);
+        auto unzipDirStr = unzipDir.string();
 
         CCFileUtils::get()->addTexturePack(
             CCTexturePack{.m_id = this->getID(), .m_paths = {unzipDirStr}});
