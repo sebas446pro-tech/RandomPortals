@@ -99,7 +99,7 @@
 		"content"
 	],
 	"dependencies": {
-		"geode.node-ids": "">=v1.24.1""
+		"geode.node-ids": ">=v1.24.1"
 	},
 	"resources": {
 		"files": [
